@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "contextlure",
+    "title": "Agent 的正常历史对话，也能成为攻击武器",
+    "category": "AI安全",
+    "tags": [
+      "AI安全",
+      "Agent 安全",
+      "Prompt Injection"
+    ],
+    "date": "2026-12-15",
+    "readTime": "12 分钟",
+    "summary": "ContextLure 并不是一种完全脱离传统间接提示注入体系的新型攻击。它真正有价值的地方，在于揭示了 Agent 长期记忆和个性化能力所带来的另一类安全风险。",
+    "url": "./articles/contextlure/index.html"
+  }
+]
