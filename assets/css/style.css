@@ -151,6 +151,35 @@ a:hover {
   color: var(--accent);
 }
 
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-strong);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.github-link:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .github-link span {
+    display: none;
+  }
+  .github-link {
+    padding: 7px;
+  }
+}
+
 .theme-switcher {
   display: inline-flex;
   padding: 3px;

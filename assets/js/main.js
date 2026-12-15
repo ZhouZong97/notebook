@@ -201,7 +201,7 @@ function initTocSpy() {
   setActive(headings[0].id);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function initApp() {
   initTheme();
   const page = document.body.dataset.page;
   if (page === "home") {
@@ -210,4 +210,10 @@ document.addEventListener("DOMContentLoaded", () => {
     initLightbox();
     initTocSpy();
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
