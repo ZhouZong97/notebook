@@ -2,7 +2,7 @@
 
 > 在线站点：[https://note.cqcet.vip/](https://note.cqcet.vip/) ｜ 索引数据：[data/articles.json](./data/articles.json)
 
-纯静态、零构建的个人技术笔记与文章归档仓库，按分类维护文章目录与本地图片资源。
+纯静态、零构建的个人技术文档与文章归档仓库，按分类维护文章目录与本地图文资源。
 
 ## 目录
 
@@ -10,4 +10,4 @@
 
 | 文章标题 | 仓库路径 | 作者 | 日期 | 简介 |
 | :--- | :--- | :--- | :--- | :--- |
-| [Agent 的正常历史对话，也能成为攻击武器](https://note.cqcet.vip/articles/contextlure/index.html) | [articles/contextlure/index.html](./articles/contextlure/index.html) | 模安局 | 2026-12-15 | 解读 ContextLure 攻击框架：如何在不投毒的前提下利用正常历史对话实施间接提示注入，以及上下文使用治理思路。 |
+| [Agent 的正常历史对话，也能成为攻击武器](https://note.cqcet.vip/articles/contextlure/index.html) | [posts/2026/contextlure/index.md](./posts/2026/contextlure/index.md) | 模安局 | 2026-12-15 | ContextLure 并不是一种完全脱离传统间接提示注入体系的新型攻击。它真正有价值的地方，在于揭示了 Agent 长期记忆和个性化能力所带来的另一类安全风险。 |

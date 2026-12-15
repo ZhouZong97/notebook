@@ -43,75 +43,127 @@ function escapeHtml(str) {
 }
 
 async function initHomePage() {
-  const listEl = document.getElementById("article-list");
-  const pillsEl = document.getElementById("category-pills");
-  const searchEl = document.getElementById("search-input");
-  if (!listEl || !pillsEl || !searchEl) return;
+  const treeEl = document.getElementById("category-tree");
+  const totalEl = document.getElementById("sidebar-total");
+  const searchEl = document.getElementById("sidebar-search");
+  const latestEl = document.getElementById("latest-docs");
+  if (!treeEl || !searchEl || !latestEl) return;
 
   let articles = [];
-  let activeCategory = "all";
-  let keyword = "";
+  const collapsedCategories = new Set();
 
   try {
     const res = await fetch("./data/articles.json", { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     articles = await res.json();
   } catch (err) {
-    listEl.innerHTML = `<div class="empty-state">加载文章列表失败：${escapeHtml(err.message)}</div>`;
+    treeEl.innerHTML = `<div class="empty-state">加载目录失败：${escapeHtml(err.message)}</div>`;
+    latestEl.innerHTML = `<div class="empty-state">加载文档失败：${escapeHtml(err.message)}</div>`;
     return;
   }
 
-  const renderPills = () => {
-    const cats = Array.from(new Set(articles.map((a) => a.category || "未分类")));
-    const allCats = ["all", ...cats];
-    pillsEl.innerHTML = allCats
-      .map(
-        (cat) => `
-        <button type="button" class="filter-pill ${cat === activeCategory ? "active" : ""}" data-cat="${escapeHtml(cat)}">
-          ${cat === "all" ? "全部分类" : escapeHtml(cat)}
-        </button>
-      `
-      )
+  if (totalEl) {
+    totalEl.textContent = `${articles.length} 篇`;
+  }
+
+  // Collapse all categories by default
+  articles.forEach((a) => {
+    collapsedCategories.add(a.category || "技术文档");
+  });
+
+  const renderCategoryTree = (keyword = "") => {
+    const q = keyword.trim().toLowerCase();
+    const filtered = q
+      ? articles.filter((a) =>
+          [a.title, a.summary, a.category, ...(a.tags || [])].join(" ").toLowerCase().includes(q)
+        )
+      : articles;
+
+    if (!filtered.length) {
+      treeEl.innerHTML = `<div class="empty-state">未找到匹配文档</div>`;
+      return;
+    }
+
+    const groups = new Map();
+    filtered.forEach((item) => {
+      const cat = item.category || "技术文档";
+      if (!groups.has(cat)) groups.set(cat, []);
+      groups.get(cat).push(item);
+    });
+
+    treeEl.innerHTML = Array.from(groups.entries())
+      .map(([cat, items]) => {
+        // When searching, temporarily expand matching groups; otherwise obey collapsedCategories
+        const isCollapsed = q ? false : collapsedCategories.has(cat);
+        return `
+          <div class="docs-cat-group ${isCollapsed ? "collapsed" : ""}" data-cat="${escapeHtml(cat)}">
+            <button
+              type="button"
+              class="docs-cat-toggle"
+              data-toggle-cat="${escapeHtml(cat)}"
+              aria-expanded="${isCollapsed ? "false" : "true"}"
+            >
+              <span class="docs-cat-title">${escapeHtml(cat)}</span>
+              <span class="docs-cat-meta">
+                <span class="docs-cat-count">${items.length}</span>
+                <svg class="docs-cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="docs-cat-items">
+              ${items
+                .map(
+                  (item) => `
+                <a class="docs-nav-link" href="${escapeHtml(item.url)}">
+                  <span>${escapeHtml(item.title)}</span>
+                  <span class="docs-nav-meta">${escapeHtml(item.date || "")}${item.readTime ? ` · ${escapeHtml(item.readTime)}` : ""}</span>
+                </a>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+      })
       .join("");
 
-    pillsEl.querySelectorAll(".filter-pill").forEach((btn) => {
+    treeEl.querySelectorAll("[data-toggle-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.cat || "all";
-        renderPills();
-        renderCards();
+        const cat = btn.dataset.toggleCat || "";
+        const groupEl = btn.closest(".docs-cat-group");
+        if (!cat || !groupEl) return;
+
+        if (collapsedCategories.has(cat)) {
+          collapsedCategories.delete(cat);
+          groupEl.classList.remove("collapsed");
+          btn.setAttribute("aria-expanded", "true");
+        } else {
+          collapsedCategories.add(cat);
+          groupEl.classList.add("collapsed");
+          btn.setAttribute("aria-expanded", "false");
+        }
       });
     });
   };
 
-  const renderCards = () => {
-    const q = keyword.trim().toLowerCase();
-    const filtered = articles.filter((a) => {
-      if (activeCategory !== "all" && (a.category || "未分类") !== activeCategory) {
-        return false;
-      }
-      if (!q) return true;
-      const hay = [a.title, a.summary, a.category, ...(a.tags || [])].join(" ").toLowerCase();
-      return hay.includes(q);
-    });
-
-    if (!filtered.length) {
-      listEl.innerHTML = `<div class="empty-state">暂无匹配文章</div>`;
+  const renderLatestDocs = () => {
+    if (!articles.length) {
+      latestEl.innerHTML = `<div class="empty-state">暂无归档文档</div>`;
       return;
     }
 
-    listEl.innerHTML = filtered
+    latestEl.innerHTML = articles
+      .slice(0, 6)
       .map(
         (a) => `
-        <a class="article-card" href="${escapeHtml(a.url)}">
-          <div class="card-badges">
-            <span class="badge">${escapeHtml(a.category || "笔记")}</span>
+        <a class="latest-item" href="${escapeHtml(a.url)}">
+          <div class="latest-meta">
+            <span class="badge">${escapeHtml(a.category || "技术文档")}</span>
             <span class="card-date">${escapeHtml(a.date || "")} · ${escapeHtml(a.readTime || "")}</span>
           </div>
-          <h2>${escapeHtml(a.title)}</h2>
+          <h3>${escapeHtml(a.title)}</h3>
           <p>${escapeHtml(a.summary)}</p>
-          <div class="card-tags">
-            ${(a.tags || []).map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("")}
-          </div>
         </a>
       `
       )
@@ -119,12 +171,11 @@ async function initHomePage() {
   };
 
   searchEl.addEventListener("input", (e) => {
-    keyword = e.target.value || "";
-    renderCards();
+    renderCategoryTree(e.target.value || "");
   });
 
-  renderPills();
-  renderCards();
+  renderCategoryTree("");
+  renderLatestDocs();
 }
 
 function initLightbox() {

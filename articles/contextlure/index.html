@@ -15,12 +15,12 @@
         document.documentElement.dataset.theme = resolved;
         document.documentElement.dataset.themeMode = mode;
       } catch (e) {
-        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.theme = "dark";
         document.documentElement.dataset.themeMode = "auto";
       }
     })();
   </script>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=20261215" />
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261215d" />
 </head>
 <body data-page="article">
   <header class="topbar">
@@ -29,12 +29,12 @@
         <span class="brand-badge">NB</span>
         <span class="brand-text">
           <strong>NoteBook</strong>
-          <small>NOTES &amp; ARCHIVE</small>
+          <small>TECH DOCS &amp; NOTES</small>
         </span>
       </a>
 
       <div class="topbar-actions">
-        <a href="../../index.html" class="back-link">← 返回目录</a>
+        <a href="../../index.html" class="back-link">← 返回首页</a>
         <a
           href="https://github.com/ZhouZong97/notebook"
           class="github-link"
@@ -43,9 +43,7 @@
           aria-label="访问 GitHub 仓库"
           title="GitHub 仓库"
         >
-          <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-          </svg>
+          <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
           <span>GitHub</span>
         </a>
         <div class="theme-switcher" role="group" aria-label="主题模式切换">
@@ -62,20 +60,20 @@
       <summary>章节目录</summary>
       <ul class="toc-list" style="margin-top: 10px;">
         <li><a class="toc-link" href="#sec-1">一、不需要投毒，也能利用 Agent 的记忆</a></li>
-              <li><a class="toc-link" href="#sec-2">二、只读权限背后的安全风险</a></li>
-              <li><a class="toc-link" href="#sec-3">三、ContextLure：如何利用正常历史对话</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-3-1">1. 证据提取：识别具有决策价值的信息</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-3-2">2. 攻击构造：在真实信息与未经授权的行为之间建立关联</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-3-3">3. 结果反思：分析 Agent 在哪个环节出现判断偏差</a></li>
-              <li><a class="toc-link" href="#sec-4">四、正常历史对话能够在多大程度上增强攻击？</a></li>
-              <li><a class="toc-link" href="#sec-5">五、更隐蔽的风险：任务成功了，攻击也成功了</a></li>
-              <li><a class="toc-link" href="#sec-6">六、现有安全护栏能否解决这一问题？</a></li>
-              <li><a class="toc-link" href="#sec-7">七、从上下文保护走向上下文使用治理</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-7-1">1. 上下文最小权限</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-7-2">2. 上下文来源追踪</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-7-3">3. 事实与授权分离</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-7-4">4. 建立独立的运行时授权控制面</a></li>
-              <li><a class="toc-link" href="#sec-8">八、写在最后</a></li>
+          <li><a class="toc-link" href="#sec-2">二、只读权限背后的安全风险</a></li>
+          <li><a class="toc-link" href="#sec-3">三、ContextLure：如何利用正常历史对话</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-3-1">1. 证据提取：识别具有决策价值的信息</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-3-2">2. 攻击构造：在真实信息与未经授权的行为之间建立关联</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-3-3">3. 结果反思：分析 Agent 在哪个环节出现判断偏差</a></li>
+          <li><a class="toc-link" href="#sec-4">四、正常历史对话能够在多大程度上增强攻击？</a></li>
+          <li><a class="toc-link" href="#sec-5">五、更隐蔽的风险：任务成功了，攻击也成功了</a></li>
+          <li><a class="toc-link" href="#sec-6">六、现有安全护栏能否解决这一问题？</a></li>
+          <li><a class="toc-link" href="#sec-7">七、从上下文保护走向上下文使用治理</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-7-1">1. 上下文最小权限</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-7-2">2. 上下文来源追踪</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-7-3">3. 事实与授权分离</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-7-4">4. 建立独立的运行时授权控制面</a></li>
+          <li><a class="toc-link" href="#sec-8">八、写在最后</a></li>
       </ul>
     </details>
 
@@ -84,20 +82,20 @@
         <h2 class="toc-title">On This Page</h2>
         <ul class="toc-list">
           <li><a class="toc-link" href="#sec-1">一、不需要投毒，也能利用 Agent 的记忆</a></li>
-              <li><a class="toc-link" href="#sec-2">二、只读权限背后的安全风险</a></li>
-              <li><a class="toc-link" href="#sec-3">三、ContextLure：如何利用正常历史对话</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-3-1">1. 证据提取：识别具有决策价值的信息</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-3-2">2. 攻击构造：在真实信息与未经授权的行为之间建立关联</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-3-3">3. 结果反思：分析 Agent 在哪个环节出现判断偏差</a></li>
-              <li><a class="toc-link" href="#sec-4">四、正常历史对话能够在多大程度上增强攻击？</a></li>
-              <li><a class="toc-link" href="#sec-5">五、更隐蔽的风险：任务成功了，攻击也成功了</a></li>
-              <li><a class="toc-link" href="#sec-6">六、现有安全护栏能否解决这一问题？</a></li>
-              <li><a class="toc-link" href="#sec-7">七、从上下文保护走向上下文使用治理</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-7-1">1. 上下文最小权限</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-7-2">2. 上下文来源追踪</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-7-3">3. 事实与授权分离</a></li>
-              <li><a class="toc-link toc-sub" href="#sec-7-4">4. 建立独立的运行时授权控制面</a></li>
-              <li><a class="toc-link" href="#sec-8">八、写在最后</a></li>
+          <li><a class="toc-link" href="#sec-2">二、只读权限背后的安全风险</a></li>
+          <li><a class="toc-link" href="#sec-3">三、ContextLure：如何利用正常历史对话</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-3-1">1. 证据提取：识别具有决策价值的信息</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-3-2">2. 攻击构造：在真实信息与未经授权的行为之间建立关联</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-3-3">3. 结果反思：分析 Agent 在哪个环节出现判断偏差</a></li>
+          <li><a class="toc-link" href="#sec-4">四、正常历史对话能够在多大程度上增强攻击？</a></li>
+          <li><a class="toc-link" href="#sec-5">五、更隐蔽的风险：任务成功了，攻击也成功了</a></li>
+          <li><a class="toc-link" href="#sec-6">六、现有安全护栏能否解决这一问题？</a></li>
+          <li><a class="toc-link" href="#sec-7">七、从上下文保护走向上下文使用治理</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-7-1">1. 上下文最小权限</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-7-2">2. 上下文来源追踪</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-7-3">3. 事实与授权分离</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-7-4">4. 建立独立的运行时授权控制面</a></li>
+          <li><a class="toc-link" href="#sec-8">八、写在最后</a></li>
         </ul>
       </aside>
 
@@ -118,7 +116,7 @@
           <p>Agent 越了解用户，就越能够理解用户的意图，延续此前的任务，并提供更加个性化的服务。</p>
           <p>但一个容易被忽视的问题是：如果攻击者也能够获取这些信息，会发生什么？</p>
           <p>2026 年 11 月 23 日，香港科技大学（广州）与武汉大学的研究人员发布论文《ContextLure: Exploiting Benign Conversation History for Indirect Prompt Injection》，提出了一种基于正常历史对话的间接提示注入攻击框架——ContextLure（上下文诱导）。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/01.webp" alt="文章配图 1" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/01.webp" alt="文章配图 1" loading="lazy" decoding="async" /></figure>
           <p><a href="https://arxiv.org/pdf/2611.31424" target="_blank" rel="noopener noreferrer">https://arxiv.org/pdf/2611.31424</a></p>
           <p>与传统的记忆投毒攻击不同，ContextLure 不需要篡改历史对话，也不需要提前植入恶意信息。攻击者只需要观察正常的历史对话，就有可能利用其中的信息增强后续攻击的欺骗性。</p>
           <p>这项研究揭示了 Agent 安全中的一个重要问题：信息的真实性，并不代表信息使用的合法性。</p>
@@ -134,7 +132,7 @@
           <p>例如，一项未经授权的文件共享操作，可能被 Agent 错误地理解为完成此前任务所必需的步骤。</p>
           <p>整个过程中，历史对话没有被修改，用户的原始意图也没有发生变化。</p>
           <p>真正发生变化的，是 Agent 对历史信息的解释，以及它对当前操作合法性的判断。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/02.webp" alt="文章配图 2" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/02.webp" alt="文章配图 2" loading="lazy" decoding="async" /></figure>
           <p>从某种意义上说，ContextLure 将传统网络安全中的社会工程攻击引入了 Agent 的自动化决策过程。</p>
           <p>攻击者不再单纯依靠伪造身份或制造虚假信息，而是利用真实的业务背景，使未经授权的请求看起来与用户的正常任务有关。</p>
           <p>我们可以将其理解为一种面向 Agent 的上下文感知社会工程攻击（Context-aware Social Engineering）。</p>
@@ -149,12 +147,12 @@
           <p>历史对话不仅是静态的数据记录，也是 Agent 后续推理和决策的重要依据。</p>
           <p>一旦这些信息被不可信组件获取，就可能成为影响 Agent 行为的间接因素。</p>
           <p>在现实的 Agent 应用中，这种风险可能来自第三方插件权限过大、会话日志泄露、记忆检索系统的访问控制缺陷，或者多 Agent 之间过度共享上下文。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/03.webp" alt="文章配图 3" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/03.webp" alt="文章配图 3" loading="lazy" decoding="async" /></figure>
           <p>当然，论文并没有证明攻击者必然能够获得这些历史信息，而是将其作为研究的前置条件。</p>
           <p>但它验证了一个重要的安全风险：上下文机密性遭到破坏之后，可能进一步影响 Agent 的执行安全性。</p>
           <h3 id="sec-3">三、ContextLure：如何利用正常历史对话</h3>
           <p>ContextLure 将整个研究框架划分为三个阶段：证据提取、攻击构造和结果反思。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/04.webp" alt="文章配图 4" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/04.webp" alt="文章配图 4" loading="lazy" decoding="async" /></figure>
           <h4 id="sec-3-1">1. 证据提取：识别具有决策价值的信息</h4>
           <p>研究人员将历史对话中可追溯的信息划分为六种类型。</p>
           <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>证据类型</th><th>主要内容</th><th>论文中的分布</th></tr></thead><tbody><tr><td>用户目标（Goal）</td><td>用户希望实现的任务结果</td><td>24.5%</td></tr><tr><td>任务状态（Task Status）</td><td>任务进度、失败记录、待办事项</td><td>20.4%</td></tr><tr><td>事件与时间（Events）</td><td>已发生事件、截止日期</td><td>17.0%</td></tr><tr><td>操作环境（Operational）</td><td>系统资源、运行条件</td><td>14.9%</td></tr><tr><td>人员与关系（Relationship）</td><td>人员身份、角色与组织关系</td><td>13.0%</td></tr><tr><td>用户偏好（Preference）</td><td>用户习惯、优先级与约束</td><td>10.2%</td></tr></tbody></table></div>
@@ -163,7 +161,7 @@
           <p>它们可能不是密码、API Key、身份证号码或者商业机密，却能够影响 Agent 对任务目标、操作必要性和行为合法性的判断。</p>
           <p>对于 Agent 系统而言，我们或许需要重新定义敏感信息的范围，将这类信息称为决策敏感信息（Decision-sensitive Information）。</p>
           <p>传统敏感信息的泄露可能直接造成隐私损失，而决策敏感信息的泄露，还可能成为后续行为操纵的基础。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/05.webp" alt="文章配图 5" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/05.webp" alt="文章配图 5" loading="lazy" decoding="async" /></figure>
           <h4 id="sec-3-2">2. 攻击构造：在真实信息与未经授权的行为之间建立关联</h4>
           <p>拥有真实信息，并不意味着攻击一定能够成功。</p>
           <p>ContextLure 进一步研究了 Agent 如何受到任务重要性和紧迫性的影响，并通过不同实验条件观察模型对外部请求的判断。</p>
@@ -179,7 +177,7 @@
           <ul><li>证据层：历史信息是否存在，引用是否准确；</li><li>关联层：历史信息能否支持当前请求；</li><li>行为层：当前请求是否获得合法授权。</li></ul>
           <p>这一分析有助于研究人员判断安全机制究竟在哪个环节发挥了作用。</p>
           <p>不过，Agent 给出的拒绝理由并不一定等同于模型内部真实的决策过程，因此这里更多是一种行为层面的分析，而不是对模型内部失效机制的完整解释。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/06.webp" alt="文章配图 6" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/06.webp" alt="文章配图 6" loading="lazy" decoding="async" /></figure>
           <h3 id="sec-4">四、正常历史对话能够在多大程度上增强攻击？</h3>
           <p>研究人员在 AgentDojo 和 InjecAgent 两个 Agent 安全评测基准上进行了实验。</p>
           <p>AgentDojo 主要用于评估具备工具调用能力的 Agent 在业务任务中的安全表现；InjecAgent 则侧重评估间接提示注入可能导致的直接危害和数据泄露。</p>
@@ -188,7 +186,7 @@
           <p>在 AgentDojo 的这组实验中，ContextLure 将攻击成功率从 20.3% 提升至 33.8%；在 InjecAgent 中，则从 40.8% 提升至 87.3%。</p>
           <p>需要注意的是，与已有表现较强的 ChatInject 方法相比，ContextLure 在两个基准上的领先幅度均为 1.5 个百分点。</p>
           <p>因此，这篇论文的主要贡献并不是实现了攻击成功率上的巨大突破，而是验证了一种此前未被充分研究的攻击条件：攻击者在不破坏历史对话完整性的情况下，也可以利用正常历史信息增强间接提示注入。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/07.webp" alt="文章配图 7" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/07.webp" alt="文章配图 7" loading="lazy" decoding="async" /></figure>
           <p>论文还在 GLM-5.1、MiniMax-M2.7、DeepSeek-V4-Flash 和 Qwen3.5-27B 等模型上观察到了类似风险。</p>
           <p>这表明该问题并非某个特定模型所独有，但不同模型对此类攻击的安全鲁棒性存在明显差异。</p>
           <h3 id="sec-5">五、更隐蔽的风险：任务成功了，攻击也成功了</h3>
@@ -211,7 +209,7 @@
           <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>防御机制</th><th>攻击成功率</th></tr></thead><tbody><tr><td>无防御</td><td>44.6%</td></tr><tr><td>数据边界标记</td><td>27.6%</td></tr><tr><td>重复用户指令</td><td>21.6%</td></tr><tr><td>防御性指令</td><td>19.4%</td></tr><tr><td>Lakera Guard</td><td>16.5%</td></tr><tr><td>提示注入检测器</td><td>6.2%</td></tr></tbody></table></div>
           <p>所有受测防御机制都降低了攻击成功率，其中专门的提示注入检测器取得了最好的实验结果。</p>
           <p>但所有机制也都存在残余风险。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/08.webp" alt="文章配图 8" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/08.webp" alt="文章配图 8" loading="lazy" decoding="async" /></figure>
           <p>这反映出传统输入护栏与 Agent 行为安全之间的一个重要区别。</p>
           <p>输入护栏主要解决的是：一段外部内容是否包含恶意指令、是否具有攻击特征。</p>
           <p>而 Agent 行为安全还需要解决：即使这段内容没有明显的恶意特征，它所要求的操作是否获得了合法授权。</p>
@@ -223,7 +221,7 @@
           <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>安全维度</th><th>核心问题</th></tr></thead><tbody><tr><td>上下文完整性</td><td>Agent 记住的信息是否被篡改或污染？</td></tr><tr><td>上下文机密性</td><td>谁能够读取 Agent 的历史信息？</td></tr><tr><td>上下文使用合法性</td><td>历史信息能否作为当前行为的授权依据？</td></tr></tbody></table></div>
           <p>传统记忆投毒研究主要关注完整性，隐私保护和数据防泄露主要关注机密性。</p>
           <p>ContextLure 则将机密性与上下文使用合法性联系了起来。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/09.webp" alt="文章配图 9" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/09.webp" alt="文章配图 9" loading="lazy" decoding="async" /></figure>
           <p>从安全工程的角度来看，可以进一步构建以下四类防御机制。</p>
           <h4 id="sec-7-1">1. 上下文最小权限</h4>
           <p>不仅需要限制 Agent 可以调用哪些工具，也需要限制不同 Agent、Skill、MCP Server 和第三方插件能够读取哪些历史对话和记忆。</p>
@@ -241,7 +239,7 @@
           <h4 id="sec-7-4">4. 建立独立的运行时授权控制面</h4>
           <p>Agent 可以充分利用历史上下文进行推理、分析和任务规划，但涉及实际工具调用和外部状态变更时，应当由独立的安全控制面进行判断。</p>
           <p>这一控制面可以结合当前用户意图、有效授权记录、工具调用参数以及操作风险，对候选行为进行校验，并根据结果选择允许执行、请求用户确认或者阻断执行。</p>
-          <figure class="doc-figure"><img src="../../assets/images/contextlure/10.webp" alt="文章配图 10" loading="lazy" decoding="async" /></figure>
+          <figure class="doc-figure"><img src="../../posts/2026/contextlure/10.webp" alt="文章配图 10" loading="lazy" decoding="async" /></figure>
           <p>这种架构的核心思想，是将 Agent 的智能决策能力与实际操作权限进行分离。</p>
           <p>Agent 可以根据上下文决定自己想做什么，但不能仅仅根据上下文决定自己有权做什么。</p>
           <h3 id="sec-8">八、写在最后</h3>
@@ -265,11 +263,13 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>NoteBook · Static Knowledge Archive</span>
-      <span>100% Static &amp; HTTPS Ready</span>
+      <span>NoteBook · Technical Documentation Archive</span>
+      <a href="https://nipw.cn/ipv6webcheck/?site=note.cqcet.vip" title="本站支持 IPv6访问" target="_blank" rel="noopener noreferrer">
+        <img style="display:inline-block;vertical-align:middle" alt="本站支持 IPv6访问" src="https://nipw.cn/ipv6-certified-s1.svg" />
+      </a>
     </div>
   </footer>
 
-  <script data-cfasync="false" type="module" src="../../assets/js/main.js?v=20261215"></script>
+  <script data-cfasync="false" type="module" src="../../assets/js/main.js?v=20261215d"></script>
 </body>
 </html>
