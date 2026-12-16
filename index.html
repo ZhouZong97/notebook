@@ -15,12 +15,12 @@
         document.documentElement.dataset.theme = resolved;
         document.documentElement.dataset.themeMode = mode;
       } catch (e) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "light";
         document.documentElement.dataset.themeMode = "auto";
       }
     })();
   </script>
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261215d" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261216" />
 </head>
 <body data-page="home">
   <header class="topbar">
@@ -29,7 +29,7 @@
         <span class="brand-badge">NB</span>
         <span class="brand-text">
           <strong>NoteBook</strong>
-          <small>TECH DOCS &amp; NOTES</small>
+          <small>个人技术文档站</small>
         </span>
       </a>
 
@@ -60,7 +60,7 @@
     <div class="docs-layout">
       <aside class="docs-sidebar" aria-label="文档分类目录">
         <div class="sidebar-head">
-          <span class="sidebar-eyebrow">DOCS // CATEGORIES</span>
+          <span class="sidebar-eyebrow">文档分类</span>
           <span id="sidebar-total" class="sidebar-total mono">0 篇</span>
         </div>
         <div class="sidebar-search-wrap">
@@ -70,54 +70,53 @@
       </aside>
 
       <div class="home-main">
-        <section class="terminal-hero">
-          <div class="terminal-bar">
-            <span class="t-dot t-red"></span>
-            <span class="t-dot t-yellow"></span>
-            <span class="t-dot t-green"></span>
-            <span class="t-title mono">zhouzong97@notebook: ~/docs</span>
+        <section class="intro-card">
+          <div class="intro-top-row">
+            <span class="badge">ABOUT_NOTEBOOK</span>
+            <span class="intro-node mono">Shanghai, CN · www.cqcet.vip</span>
           </div>
-          <div class="terminal-body">
-            <div class="terminal-prompt mono">
-              <span class="prompt-user">root@zhouzong97</span>:<span class="prompt-path">~/notebook</span>$ whoami
-            </div>
-            <h1>NoteBook · 个人技术文档与知识库归档</h1>
-            <p class="terminal-sub">
-              这里是我用来存放与归档各类<strong>技术文档、运维排障 SOP、AI 安全研究笔记与工程实践记录</strong>的静态文档站。
-            </p>
-            <div class="status-pills">
-              <a class="status-pill" href="https://www.cqcet.vip/" target="_blank" rel="noopener noreferrer">
-                <span class="pill-k">WEBSITE</span>
-                <span class="pill-v">www.cqcet.vip</span>
-              </a>
-              <a class="status-pill" href="mailto:ztz672110@outlook.com">
-                <span class="pill-k">EMAIL</span>
-                <span class="pill-v">ztz672110@outlook.com</span>
-              </a>
-              <a class="status-pill" href="https://github.com/ZhouZong97" target="_blank" rel="noopener noreferrer">
-                <span class="pill-k">NODE</span>
-                <span class="pill-v">Shanghai, CN</span>
-              </a>
-              <span class="status-pill status-online">
-                <span class="pill-k">STATUS</span>
-                <span class="pill-v">ONLINE</span>
-              </span>
-            </div>
+          <h1>NoteBook · 个人技术文档与知识库归档</h1>
+          <p class="intro-sub">
+            这里是我用来存放与归档各类<strong>技术文档、运维排障 SOP、AI 安全研究笔记与工程实践记录</strong>的静态文档站。左侧分类默认折叠收纳，点击对应分类即可展开阅读。
+          </p>
+          <div class="status-pills">
+            <a class="status-pill" href="https://www.cqcet.vip/" target="_blank" rel="noopener noreferrer">
+              <span class="pill-k">WEBSITE</span>
+              <span class="pill-v">www.cqcet.vip</span>
+            </a>
+            <a class="status-pill" href="mailto:ztz672110@outlook.com">
+              <span class="pill-k">EMAIL</span>
+              <span class="pill-v">ztz672110@outlook.com</span>
+            </a>
+            <a class="status-pill" href="https://github.com/ZhouZong97" target="_blank" rel="noopener noreferrer">
+              <span class="pill-k">GITHUB</span>
+              <span class="pill-v">@ZhouZong97</span>
+            </a>
+            <span class="status-pill status-online">
+              <span class="pill-k">STATUS</span>
+              <span class="pill-v">ONLINE</span>
+            </span>
           </div>
         </section>
 
         <section class="profile-card">
-          <h2 class="section-tag">01 // ABOUT_NOTEBOOK</h2>
+          <h2 class="section-tag">
+            <span>关于本站与工作方式</span>
+            <span class="section-tag-sub">01 // ABOUT_ME</span>
+          </h2>
           <p>
             2018 年起从事<strong>企业 IT 运维</strong>，从一线终端支持、多办公点网络与机房建设，逐步延伸到跨区域监控、终端治理、内部 IT 平台与运维自动化。
           </p>
           <p>
-            本站用于集中沉淀日常梳理的技术文档与长文归档，延续「<strong>链路 → 服务日志 → 生效配置</strong>」的现场排障思路，并将高频问题与研究笔记整理为可长期查阅的静态资料。左侧分类目录默认折叠收纳，点击对应分类即可展开阅读。
+            习惯从<strong>实际运行状态与现场证据</strong>切入排障：先明确操作边界与生效位置，再沿着「<strong>链路 → 服务日志 → 生效配置</strong>」逐层核对；定位根因并复测验证后，把高频重复问题沉淀为可交接的 <strong>SOP 与技术文档</strong>。
           </p>
         </section>
 
         <section class="profile-card">
-          <h2 class="section-tag">02 // CORE_DOMAINS</h2>
+          <h2 class="section-tag">
+            <span>核心领域</span>
+            <span class="section-tag-sub">02 // CORE_SYSTEMS</span>
+          </h2>
           <div class="doc-table-wrap">
             <table class="doc-table domain-table">
               <thead>
@@ -153,9 +152,12 @@
         </section>
 
         <section class="profile-card">
-          <h2 class="section-tag">03 // TECH_MATRIX</h2>
+          <h2 class="section-tag">
+            <span>技术栈</span>
+            <span class="section-tag-sub">03 // TECH_MATRIX</span>
+          </h2>
           <div class="matrix-group">
-            <div class="matrix-label mono">&gt; INFRASTRUCTURE · NETWORK · OBSERVABILITY</div>
+            <div class="matrix-label mono">INFRASTRUCTURE · NETWORK · OBSERVABILITY</div>
             <div class="matrix-pills">
               <span class="tech-pill">Linux</span>
               <span class="tech-pill">Windows Server</span>
@@ -168,7 +170,7 @@
             </div>
           </div>
           <div class="matrix-group">
-            <div class="matrix-label mono">&gt; CONTAINERS · PLATFORM · AUTOMATION</div>
+            <div class="matrix-label mono">CONTAINERS · PLATFORM · AUTOMATION</div>
             <div class="matrix-pills">
               <span class="tech-pill">Docker Compose</span>
               <span class="tech-pill">Caddy</span>
@@ -183,7 +185,10 @@
         </section>
 
         <section class="profile-card">
-          <h2 class="section-tag">04 // LATEST_DOCS</h2>
+          <h2 class="section-tag">
+            <span>最新文档</span>
+            <span class="section-tag-sub">04 // LATEST_DOCS</span>
+          </h2>
           <div id="latest-docs" class="latest-list" aria-live="polite"></div>
         </section>
       </div>
@@ -199,6 +204,6 @@
     </div>
   </footer>
 
-  <script data-cfasync="false" type="module" src="./assets/js/main.js?v=20261215d"></script>
+  <script data-cfasync="false" type="module" src="./assets/js/main.js?v=20261216"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ POSTS_DIR = ROOT / "posts"
 ARTICLES_DIR = ROOT / "articles"
 DATA_FILE = ROOT / "data" / "articles.json"
 README_FILE = ROOT / "README.md"
-ASSET_VERSION = "20261215d"
+ASSET_VERSION = "20261216"
 GITHUB_REPO_URL = "https://github.com/ZhouZong97/notebook"
 
 GITHUB_SVG = (
